@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { Experiences } from "./experiences";
 import { MovementList } from "./movement";
 import { TouristWallet } from "./tourist-wallet";
 import { WalletIdentity } from "./wallet-edit";
@@ -31,6 +32,7 @@ export function WalletsScreen() {
   const [move, setMove] = useState<{ fromId: string; toId: string } | null>(null);
   const [trips, setTrips] = useState<Trip[]>([]);
   const [tripNotice, setTripNotice] = useState("");
+  const [showWallet, setShowWallet] = useState(false);
 
   function reload(asRole: string) {
     const load = asRole === "operator_owner" ? myCompany().then((company) => company.wallets ?? []) : myWallets().then((body) => body.wallets ?? []);
@@ -62,9 +64,19 @@ export function WalletsScreen() {
   }, []);
 
   if (role === "tourist") {
+    if (!showWallet) {
+      return <Experiences onWallet={() => setShowWallet(true)} />;
+    }
     return (
       <div>
-        <h1 className="text-2xl font-bold text-[#1C2416]">Home</h1>
+        <button
+          type="button"
+          onClick={() => setShowWallet(false)}
+          className="mb-3 text-sm font-bold uppercase tracking-wide text-[#1F4D3A]"
+        >
+          ← Experiences
+        </button>
+        <h1 className="text-2xl font-bold text-[#1C2416]">Wallet</h1>
         <TouristWallet
           wallets={wallets}
           payments={moves}

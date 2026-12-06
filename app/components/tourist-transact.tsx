@@ -2,10 +2,15 @@
 
 import { useState, type FormEvent } from "react";
 import { actionNotice, lookupWallet, sendMobileMoney, sendTip, topUpCard, type WalletLookup } from "../lib/api";
+import { tipCopy } from "../lib/i18n/en";
+import { PayAndTip } from "./pay-and-tip";
+import { TripImpact } from "./trip-impact";
 import { ScanWalletButton } from "./scan-wallet";
 import { Toast } from "./toast";
 
 const actions = [
+  { id: "fair-tip", title: tipCopy.payAndTip, text: tipCopy.payAndTipBlurb },
+  { id: "impact", title: "Trip impact", text: "Receipts, estimated local spend, and share your impact." },
   { id: "card", title: "Add money", text: "Add UGX to your VirungaPass Wallet with a bank card." },
   { id: "mobile", title: "Mobile money", text: "Send UGX to Airtel or MTN in Uganda." },
   { id: "tip", title: "Tip or pay a business", text: "Tip a guide or driver, or pay a tour operator for a service." },
@@ -13,10 +18,16 @@ const actions = [
 
 type Action = (typeof actions)[number]["id"];
 
-export function TouristTransact() {
-  const [action, setAction] = useState<Action | null>(null);
+export function TouristTransact({ openTopUp = false }: { openTopUp?: boolean } = {}) {
+  const [action, setAction] = useState<Action | null>(openTopUp ? "card" : null);
   const [scanned, setScanned] = useState<WalletLookup | null>(null);
 
+  if (action === "fair-tip") {
+    return <PayAndTip onBack={() => setAction(null)} />;
+  }
+  if (action === "impact") {
+    return <TripImpact onBack={() => setAction(null)} />;
+  }
   if (action === "card") {
     return (
       <div>

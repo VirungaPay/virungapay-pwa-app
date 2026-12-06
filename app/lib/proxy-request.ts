@@ -11,6 +11,9 @@ export async function proxyRequest(request: NextRequest, prefix: string, path: s
   if (accept) headers.set("accept", accept);
   const authorization = request.headers.get("authorization");
   if (authorization) headers.set("authorization", authorization);
+  // Booking/tip/donation POSTs require this; without it retries are not idempotent.
+  const idempotencyKey = request.headers.get("idempotency-key");
+  if (idempotencyKey) headers.set("idempotency-key", idempotencyKey);
 
   let response: Response;
   try {

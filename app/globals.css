@@ -53,3 +53,24 @@ body {
     opacity: 1;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .impact-receipt-print,
+  .impact-receipt-print * {
+    visibility: visible;
+  }
+  .impact-receipt-print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white;
+    color: black;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+}
